@@ -1,0 +1,30 @@
+---
+ - name: install s/w app's
+   hosts: 172.31.43.145
+   tasks: 
+     - name: dowload jenkins.war
+       get_url: 
+          url: https://get.jenkins.io/war-stable/2.541.1/jenkins.war
+          dest: /tmp  
+     - name: install s/w app's
+       apt: 
+          name: "{{item.a}}"
+          state: "{{item.b}}"
+          update_cache: "{{item.c}}"
+       with_items:
+           - {a: openjdk-17-jdk, b: present,c: yes}
+           - {a: git,b: present,c: yes}
+           - {a: maven,b: present,c: no}
+ - name: install tomcat10 and tomcat10-admin on two servers
+   hosts: groupserver
+   tasks: 
+     - name: install tomcat and tomcat10-admin
+       apt:
+         name: "{{item.a}}"
+         state: "{{item.b}}"
+         update_cache: "{{item.c}}"
+       with_items: 
+            -  {a: tomcat10 ,b: present,c: yes}
+            -  {a: tomcat10-admin,b: present,c: yes} 
+...
+      

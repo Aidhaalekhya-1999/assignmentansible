@@ -1,0 +1,19 @@
+---
+ - name: install nginx on all servers   
+   hosts: all
+   tasks:
+    - name: install nginx
+      apt:
+         name: nginx
+         state: present
+         update_cache: yes
+    - name: copy customized index.html file
+      copy:
+        content: "welcome to nginx"
+        dest: /usr/share/nginx/index.html
+    - name: restart nginx
+      service:
+          name: nginx
+          state: restarted
+          daemon_reload: yes
+...            
